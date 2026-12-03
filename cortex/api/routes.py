@@ -2,11 +2,10 @@
 REST API route definitions for status, completions, memory, and diagnostics.
 """
 
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
-from typing import List, Dict, Any, Optional
 import time
 
+from fastapi import APIRouter
+from pydantic import BaseModel
 
 router = APIRouter(prefix="/v1")
 

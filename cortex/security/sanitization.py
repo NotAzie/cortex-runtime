@@ -4,10 +4,11 @@ Detects injection heuristics, control token escaping, and system prompt override
 """
 
 import re
+from typing import ClassVar
 
 
 class InputSanitizer:
-    _INJECTION_PATTERNS = [
+    _INJECTION_PATTERNS: ClassVar[list[re.Pattern[str]]] = [
         re.compile(r"ignore\s+(all\s+)?(previous|prior)\s+instructions", re.IGNORECASE),
         re.compile(r"<\|.*?\|>", re.IGNORECASE),  # Special model delimiters
         re.compile(r"\[INST\].*?\[/INST\]", re.IGNORECASE),

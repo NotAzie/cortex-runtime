@@ -5,7 +5,7 @@ Transitions through CLOSED -> OPEN -> HALF_OPEN based on failure counts and cool
 
 import time
 from enum import Enum
-from typing import List, Optional
+
 from cortex.exceptions import CircuitBreakerOpenError
 
 
@@ -45,7 +45,7 @@ class CircuitBreaker:
 
 
 class FailoverRouter:
-    def __init__(self, endpoints: List[str]):
+    def __init__(self, endpoints: list[str]):
         if not endpoints:
             raise ValueError("FailoverRouter requires at least one endpoint")
         self.endpoints = endpoints

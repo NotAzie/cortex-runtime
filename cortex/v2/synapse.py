@@ -6,11 +6,12 @@ underneath a pure asynchronous streaming interface.
 """
 
 import asyncio
-from typing import AsyncGenerator, Optional
-from cortex.v2.types import CoSynthesisFrame
-from cortex.v2.memory.hyperdimensional import HolographicMemoryMesh
-from cortex.v2.engine.anticipator import CausalAnticipator
+from collections.abc import AsyncGenerator
+
 from cortex.v2.audio.co_synthesis import UnifiedCoSynthesisMesh
+from cortex.v2.engine.anticipator import CausalAnticipator
+from cortex.v2.memory.hyperdimensional import HolographicMemoryMesh
+from cortex.v2.types import CoSynthesisFrame
 
 
 class Synapse:
@@ -46,9 +47,13 @@ class Synapse:
         speculative_tokens = self.anticipator.match_speculation(user_utterance)
         is_hit = speculative_tokens is not None
 
-        tokens_to_emit = speculative_tokens if is_hit else [
-            self.name, " processed", " query", " via", " holographic", " associative", " memory", "."
-        ]
+        tokens_to_emit = (
+            speculative_tokens
+            if speculative_tokens is not None
+            else [
+                self.name, " processed", " query", " via", " holographic", " associative", " memory", "."
+            ]
+        )
 
         # 2. Record episode in 10,240-bit holographic memory
         self.memory.consolidate_episode("user", "inquired", user_utterance[:32])

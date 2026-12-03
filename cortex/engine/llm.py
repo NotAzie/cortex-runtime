@@ -3,19 +3,21 @@ Unified asynchronous streaming client for local inference servers.
 Direct HTTP keep-alive connection pool targeting llama.cpp server or Ollama daemon.
 """
 
-import aiohttp
 import json
 import time
-from typing import AsyncGenerator, Dict, Any, Optional
-from cortex.types import TokenChunk
+from collections.abc import AsyncGenerator
+
+import aiohttp
+
 from cortex.exceptions import InferenceEngineError
+from cortex.types import TokenChunk
 
 
 class StreamingLLMClient:
     def __init__(self, endpoint_url: str = "http://127.0.0.1:8080/completion", timeout_sec: float = 20.0):
         self.endpoint_url = endpoint_url
         self.timeout = aiohttp.ClientTimeout(total=timeout_sec)
-        self._session: Optional[aiohttp.ClientSession] = None
+        self._session: aiohttp.ClientSession | None = None
 
     async def _get_session(self) -> aiohttp.ClientSession:
         if self._session is None or self._session.closed:

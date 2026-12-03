@@ -3,6 +3,7 @@ Integration test for Synapse zero-latency interface.
 """
 
 import pytest
+
 from cortex.v2.synapse import Synapse
 
 

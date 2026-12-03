@@ -2,10 +2,10 @@
 Domain entity models and immutable data contracts.
 """
 
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Any
-from enum import Enum
 import time
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any
 
 
 class Role(str, Enum):
@@ -20,15 +20,15 @@ class Message:
     role: Role
     content: str
     timestamp: float = field(default_factory=time.time)
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
 class TokenChunk:
     text: str
-    token_id: Optional[int] = None
-    logprob: Optional[float] = None
-    finish_reason: Optional[str] = None
+    token_id: int | None = None
+    logprob: float | None = None
+    finish_reason: str | None = None
     latency_ms: float = 0.0
 
 
@@ -37,7 +37,7 @@ class SentenceChunk:
     text: str
     index: int
     is_terminal: bool = False
-    phonemes: Optional[List[str]] = None
+    phonemes: list[str] | None = None
 
 
 @dataclass

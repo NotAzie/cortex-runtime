@@ -7,7 +7,8 @@ simultaneously in a single unified streaming tensor pipeline.
 
 import math
 import struct
-from typing import Generator
+from collections.abc import Generator
+
 from cortex.v2.types import CoSynthesisFrame
 
 
@@ -16,9 +17,7 @@ class UnifiedCoSynthesisMesh:
         self.sample_rate = sample_rate
 
     def synthesize_stream(self, tokens: Generator[str, None, None], is_speculative: bool = False) -> Generator[CoSynthesisFrame, None, None]:
-        idx = 0
         for token in tokens:
-            idx += 1
             # Deterministic viseme mapping from phonetic vowel distribution
             lower_tok = token.lower()
             openness = 0.85 if any(v in lower_tok for v in "aeiou") else 0.15

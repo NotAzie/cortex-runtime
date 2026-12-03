@@ -5,9 +5,11 @@ and dead-letter queue containment.
 """
 
 import asyncio
-from typing import Callable, Dict, List, Any, Set, Tuple
 from collections import defaultdict
+from collections.abc import Callable
 from enum import IntEnum
+from typing import Any
+
 from cortex.events.topics import Topic
 
 
@@ -20,9 +22,9 @@ class Priority(IntEnum):
 
 class EventBus:
     def __init__(self):
-        self._subscribers: Dict[str, List[Tuple[Priority, Callable[..., Any]]]] = defaultdict(list)
-        self._async_subscribers: Dict[str, List[Tuple[Priority, Callable[..., Any]]]] = defaultdict(list)
-        self._dead_letter_queue: List[Dict[str, Any]] = []
+        self._subscribers: dict[str, list[tuple[Priority, Callable[..., Any]]]] = defaultdict(list)
+        self._async_subscribers: dict[str, list[tuple[Priority, Callable[..., Any]]]] = defaultdict(list)
+        self._dead_letter_queue: list[dict[str, Any]] = []
 
     def subscribe(self, topic: Topic, handler: Callable[..., Any], priority: Priority = Priority.NORMAL):
         if asyncio.iscoroutinefunction(handler):
@@ -37,7 +39,7 @@ class EventBus:
         for _, handler in self._subscribers.get(topic_key, []):
             try:
                 handler(**kwargs)
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 — dead-letter queue captures arbitrary handler failures
                 self._dead_letter_queue.append({
                     "topic": topic_key,
                     "handler": str(handler),
@@ -62,5 +64,5 @@ class EventBus:
                     })
 
     @property
-    def dead_letters(self) -> List[Dict[str, Any]]:
+    def dead_letters(self) -> list[dict[str, Any]]:
         return list(self._dead_letter_queue)

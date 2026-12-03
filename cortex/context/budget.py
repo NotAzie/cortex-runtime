@@ -3,9 +3,9 @@ Dynamic token budget arbitrator and sliding-window context allocator.
 Enforces strict hardware context boundaries without dropping system instructions.
 """
 
-from typing import List
-from cortex.types import Message
+
 from cortex.exceptions import ContextOverflowError
+from cortex.types import Message
 
 
 class TokenBudgetManager:
@@ -18,13 +18,13 @@ class TokenBudgetManager:
     def estimate_tokens(self, text: str) -> int:
         return int(len(text) / self.chars_per_token_heuristic) + 1
 
-    def prune_turns(self, system_text: str, turns: List[Message], pending_input: str) -> List[Message]:
+    def prune_turns(self, system_text: str, turns: list[Message], pending_input: str) -> list[Message]:
         fixed_cost = self.estimate_tokens(system_text) + self.estimate_tokens(pending_input) + 32
         if fixed_cost >= self.available_prompt_budget:
             raise ContextOverflowError("Base system instructions and user input exceed allowable context budget")
 
         remaining_budget = self.available_prompt_budget - fixed_cost
-        accepted_turns: List[Message] = []
+        accepted_turns: list[Message] = []
 
         # Iterate backwards from newest to oldest
         for turn in reversed(turns):

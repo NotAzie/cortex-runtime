@@ -2,8 +2,7 @@
 Integration tests for CircuitBreaker and FailoverRouter.
 """
 
-import pytest
-from cortex.engine.failover import FailoverRouter, BreakerState, CircuitBreakerOpenError
+from cortex.engine.failover import BreakerState, FailoverRouter
 
 
 def test_circuit_breaker_failover_recovery():

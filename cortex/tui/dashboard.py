@@ -5,22 +5,20 @@ audio queue saturation, and streaming conversation inspector.
 """
 
 import time
-import os
-import sys
-from typing import Dict, Any, List
+from typing import Any
 
 
 class TerminalDashboard:
     def __init__(self, agent_name: str = "CortexRuntime"):
         self.agent_name = agent_name
-        self.logs: List[str] = []
+        self.logs: list[str] = []
 
     def record_log(self, text: str):
         self.logs.append(f"[{time.strftime('%H:%M:%S')}] {text}")
         if len(self.logs) > 10:
             self.logs.pop(0)
 
-    def render(self, metrics: Dict[str, Any]):
+    def render(self, metrics: dict[str, Any]):
         ttft = metrics.get("ttft_ms", 0.0)
         tps = metrics.get("tps", 0.0)
         vram = metrics.get("vram_mb", 1024.0)

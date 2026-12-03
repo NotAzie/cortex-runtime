@@ -3,9 +3,10 @@ System configuration schemas and dynamic environment variable resolver.
 """
 
 import os
-import yaml
 from dataclasses import dataclass, field
-from typing import Dict, Any, Optional
+
+import yaml
+
 from cortex.exceptions import ConfigurationError
 
 

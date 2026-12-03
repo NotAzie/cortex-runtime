@@ -5,17 +5,16 @@ Runs in an isolated background thread, segmenting acoustic energy before trigger
 
 import threading
 import time
-from typing import Callable, Optional
-import math
+from collections.abc import Callable
 
 
 class NonBlockingSTTListener:
-    def __init__(self, energy_threshold: float = 0.02, on_voice_detected: Optional[Callable[[], None]] = None, on_utterance_complete: Optional[Callable[[str], None]] = None):
+    def __init__(self, energy_threshold: float = 0.02, on_voice_detected: Callable[[], None] | None = None, on_utterance_complete: Callable[[str], None] | None = None):
         self.energy_threshold = energy_threshold
         self.on_voice_detected = on_voice_detected
         self.on_utterance_complete = on_utterance_complete
         self._running = False
-        self._thread: Optional[threading.Thread] = None
+        self._thread: threading.Thread | None = None
 
     def start(self):
         self._running = True

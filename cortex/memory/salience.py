@@ -4,9 +4,10 @@ Evaluates lexical entropy, question markers, emotional intensity, and entity sig
 to determine episodic consolidation priority.
 """
 
-import re
 import math
+import re
 from collections import Counter
+
 from cortex.types import Message, SalienceScore
 
 

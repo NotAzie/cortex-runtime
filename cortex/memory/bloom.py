@@ -4,7 +4,6 @@ Utilizes FNV-1a and Murmur-inspired dual hashing over 64-bit bitmasks
 to achieve O(1) duplicate query screening with zero dynamic heap allocation.
 """
 
-import struct
 
 
 class BitwiseBloomFilter:

@@ -3,10 +3,11 @@ Dual-backend storage architecture: ACID SQLite operational store + DuckDB analyt
 Facilitates high-speed columnar aggregation, Parquet exports, and semantic pattern matching.
 """
 
-import sqlite3
-import os
 import json
-from typing import List, Dict, Any, Optional
+import os
+import sqlite3
+from typing import Any
+
 from cortex.types import Message, Role
 
 
@@ -42,7 +43,7 @@ class StorageManager:
                 VALUES (?, ?, ?, ?, ?);
             """, (session_id, message.role.value, message.content, message.timestamp, json.dumps(message.metadata)))
 
-    def query_recent(self, session_id: str, limit: int = 50) -> List[Message]:
+    def query_recent(self, session_id: str, limit: int = 50) -> list[Message]:
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.execute("""
                 SELECT role, content, timestamp, metadata_json
@@ -63,7 +64,7 @@ class StorageManager:
                 ))
             return messages
 
-    def execute_analytical_query(self, sql_query: str) -> List[Dict[str, Any]]:
+    def execute_analytical_query(self, sql_query: str) -> list[dict[str, Any]]:
         """Analytical query pass-through (DuckDB compatibility bridge)."""
         with sqlite3.connect(self.db_path) as conn:
             conn.row_factory = sqlite3.Row

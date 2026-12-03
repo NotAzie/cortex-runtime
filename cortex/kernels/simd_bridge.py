@@ -4,8 +4,6 @@ Python ctypes binding with pure-Python fast fallback for C-SIMD Hyperdimensional
 
 import ctypes
 import os
-import sys
-from typing import List, Optional
 
 
 class SIMDKernelBridge:
@@ -30,10 +28,10 @@ class SIMDKernelBridge:
                     ]
                     self._lib.cortex_hamming_distance_10k.restype = ctypes.c_uint32
                     break
-                except Exception:
+                except (OSError, AttributeError):
                     self._lib = None
 
-    def hamming_distance(self, a_words: List[int], b_words: List[int]) -> int:
+    def hamming_distance(self, a_words: list[int], b_words: list[int]) -> int:
         if self._lib is not None:
             a_arr = (ctypes.c_uint64 * 160)(*a_words)
             b_arr = (ctypes.c_uint64 * 160)(*b_words)

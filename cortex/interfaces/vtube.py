@@ -5,22 +5,20 @@ and autonomous idle state machine (eye blinking, head tilting, breathing).
 """
 
 import asyncio
-import json
 import math
-import time
+
 import aiohttp
-from typing import Optional, Dict, Any
 
 
 class VTubeStudioClient:
     def __init__(self, ws_url: str = "ws://127.0.0.1:8001", plugin_name: str = "CortexRuntime"):
         self.ws_url = ws_url
         self.plugin_name = plugin_name
-        self._session: Optional[aiohttp.ClientSession] = None
-        self._ws: Optional[aiohttp.ClientWebSocketResponse] = None
-        self._auth_token: Optional[str] = None
+        self._session: aiohttp.ClientSession | None = None
+        self._ws: aiohttp.ClientWebSocketResponse | None = None
+        self._auth_token: str | None = None
         self._is_connected = False
-        self._idle_task: Optional[asyncio.Task] = None
+        self._idle_task: asyncio.Task | None = None
 
     async def connect(self):
         self._session = aiohttp.ClientSession()
@@ -28,7 +26,7 @@ class VTubeStudioClient:
             self._ws = await self._session.ws_connect(self.ws_url)
             self._is_connected = True
             self._idle_task = asyncio.create_task(self._idle_motion_loop())
-        except Exception as e:
+        except (aiohttp.ClientError, OSError, asyncio.TimeoutError):
             self._is_connected = False
 
     async def set_parameter(self, param_name: str, value: float, weight: float = 1.0):
@@ -47,8 +45,8 @@ class VTubeStudioClient:
         }
         try:
             await self._ws.send_json(payload)
-        except Exception:
-            pass
+        except (aiohttp.ClientError, OSError, asyncio.TimeoutError):
+            self._is_connected = False
 
     async def inject_viseme(self, mouth_open: float, mouth_form: float):
         await self.set_parameter("MouthOpen", max(0.0, min(mouth_open, 1.0)))

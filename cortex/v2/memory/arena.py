@@ -6,11 +6,10 @@ and memory allocation overhead during sustained multi-gigabit token/audio stream
 
 import mmap
 import struct
-import os
 
 
 class LockFreeRingArena:
-    __slots__ = ("capacity", "slot_size", "_mmap", "_head", "_tail")
+    __slots__ = ("_head", "_mmap", "_tail", "capacity", "slot_size")
 
     def __init__(self, capacity: int = 256, slot_size: int = 4096):
         self.capacity = capacity

@@ -4,14 +4,12 @@ Optimized with pre-allocated segment buffers and zero-copy string slicing
 to eliminate GC pressure during sustained 60+ token/sec streaming sessions.
 """
 
-import time
-from typing import List, Dict, Any, Optional
-from cortex.types import Message, Role
 from cortex.memory.episodic import HybridMemory
+from cortex.types import Role
 
 
 class ContextBuilder:
-    __slots__ = ("system_prompt", "memory", "_cached_header_bytes", "_separator")
+    __slots__ = ("_cached_header_bytes", "_separator", "memory", "system_prompt")
 
     def __init__(self, system_prompt: str, memory: HybridMemory):
         self.system_prompt = system_prompt.strip()
@@ -19,9 +17,9 @@ class ContextBuilder:
         self._cached_header_bytes = f"<|system|>\n{self.system_prompt}\n<|end|>\n"
         self._separator = "\n"
 
-    def assemble(self, current_user_input: Optional[str] = None) -> str:
+    def assemble(self, current_user_input: str | None = None) -> str:
         # Pre-allocated list with bounded upper limit
-        buffer: List[str] = [self._cached_header_bytes]
+        buffer: list[str] = [self._cached_header_bytes]
 
         # Ingest episodic memory fragments if present
         episodic_facts = self.memory.retrieve_episodic_context(top_k=2)

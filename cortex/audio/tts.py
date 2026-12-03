@@ -4,10 +4,8 @@ Feeds sentence chunks into local synthesis models (Piper/Coqui) and emits raw PC
 directly into the AudioPlayer queue.
 """
 
-import asyncio
-from typing import Optional
+from cortex.audio.player import AudioPacket, AudioPlayer
 from cortex.types import SentenceChunk
-from cortex.audio.player import AudioPlayer, AudioPacket
 
 
 class NeuralTTSBridge:

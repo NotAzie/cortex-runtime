@@ -4,8 +4,8 @@ Provides guaranteed O(1) writes and sequential turn retrieval without dynamic
 array reallocations.
 """
 
-from typing import List, Optional
 import threading
+
 from cortex.types import Message
 
 
@@ -14,7 +14,7 @@ class RingBuffer:
         if capacity <= 0:
             raise ValueError("RingBuffer capacity must be strictly positive")
         self.capacity = capacity
-        self._buffer: List[Optional[Message]] = [None] * capacity
+        self._buffer: list[Message | None] = [None] * capacity
         self._head: int = 0
         self._size: int = 0
         self._lock = threading.Lock()
@@ -26,7 +26,7 @@ class RingBuffer:
             if self._size < self.capacity:
                 self._size += 1
 
-    def snapshot(self) -> List[Message]:
+    def snapshot(self) -> list[Message]:
         with self._lock:
             if self._size == 0:
                 return []
