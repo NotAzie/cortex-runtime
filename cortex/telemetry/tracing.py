@@ -5,19 +5,19 @@ Tracks execution spans across context construction, model inference, and speech 
 
 import time
 import uuid
-from typing import Optional, Dict, Any
 from contextlib import contextmanager
+from typing import Any
 
 
 class TraceSpan:
-    def __init__(self, name: str, trace_id: str, parent_id: Optional[str] = None):
+    def __init__(self, name: str, trace_id: str, parent_id: str | None = None):
         self.name = name
         self.trace_id = trace_id
         self.span_id = uuid.uuid4().hex[:16]
         self.parent_id = parent_id
         self.start_time = 0.0
         self.end_time = 0.0
-        self.attributes: Dict[str, Any] = {}
+        self.attributes: dict[str, Any] = {}
 
     def set_attribute(self, key: str, value: Any):
         self.attributes[key] = value
@@ -28,7 +28,7 @@ class Tracer:
         self.service_name = service_name
 
     @contextmanager
-    def start_span(self, name: str, trace_id: Optional[str] = None, parent_id: Optional[str] = None):
+    def start_span(self, name: str, trace_id: str | None = None, parent_id: str | None = None):
         t_id = trace_id or uuid.uuid4().hex
         span = TraceSpan(name, t_id, parent_id)
         span.start_time = time.perf_counter()

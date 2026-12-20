@@ -3,8 +3,9 @@ Integration tests for FastAPI REST routes.
 """
 
 from fastapi.testclient import TestClient
-from cortex.api.server import create_app
+
 from cortex.api.routes import router
+from cortex.api.server import create_app
 
 
 def test_health_check_endpoint():

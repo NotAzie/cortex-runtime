@@ -6,8 +6,6 @@ retrieval via hardware POPCNT Hamming distance in single-digit nanoseconds.
 """
 
 import random
-import math
-from typing import List, Tuple, Dict, Optional
 
 
 class HyperVector10k:
@@ -15,14 +13,14 @@ class HyperVector10k:
     BIT_WIDTH = 10240
     WORD_COUNT = 160  # 160 * 64-bit uints = 10,240 bits
 
-    def __init__(self, words: Optional[List[int]] = None):
+    def __init__(self, words: list[int] | None = None):
         if words is not None:
             self.words = words
         else:
             self.words = [0] * self.WORD_COUNT
 
     @classmethod
-    def random(cls, seed: Optional[int] = None) -> "HyperVector10k":
+    def random(cls, seed: int | None = None) -> "HyperVector10k":
         rng = random.Random(seed)
         words = [rng.getrandbits(64) for _ in range(cls.WORD_COUNT)]
         return cls(words)
@@ -66,7 +64,7 @@ class HolographicMemoryMesh:
     O(1) associative memory graph eliminating conventional vector databases.
     """
     def __init__(self):
-        self._concept_hypervectors: Dict[str, HyperVector10k] = {}
+        self._concept_hypervectors: dict[str, HyperVector10k] = {}
         self._episodic_state = HyperVector10k()
         self._turn_index = 0
 
@@ -91,7 +89,7 @@ class HolographicMemoryMesh:
         ])
         self._turn_index += 1
 
-    def associative_recall(self, query_text: str, top_k: int = 3) -> List[Tuple[str, float]]:
+    def associative_recall(self, query_text: str, top_k: int = 3) -> list[tuple[str, float]]:
         query_hv = HyperVector10k.from_text(query_text)
         scores = []
         for tag, hv in self._concept_hypervectors.items():

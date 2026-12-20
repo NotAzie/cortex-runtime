@@ -2,9 +2,10 @@
 Bidirectional low-latency WebSocket gateway for real-time duplex dialogue and audio chunk transmission.
 """
 
-from fastapi import WebSocket, WebSocketDisconnect
-import json
 import asyncio
+import json
+
+from fastapi import WebSocket, WebSocketDisconnect
 
 
 async def websocket_stream_endpoint(websocket: WebSocket):
@@ -16,7 +17,7 @@ async def websocket_stream_endpoint(websocket: WebSocket):
             user_msg = data.get("message", "")
 
             # Acknowledge receipt
-            await websocket.send_json({"type": "ack", "status": "processing"})
+            await websocket.send_json({"type": "ack", "status": "processing", "message": user_msg})
 
             # Stream response simulation
             tokens = ["Cortex", " streaming", " protocol", " active", "."]

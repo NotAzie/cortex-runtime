@@ -6,11 +6,12 @@ underneath a pure asynchronous streaming interface.
 """
 
 import asyncio
-from typing import AsyncGenerator, Optional
-from cortex.v2.types import CoSynthesisFrame
-from cortex.v2.memory.hyperdimensional import HolographicMemoryMesh
-from cortex.v2.engine.anticipator import CausalAnticipator
+from collections.abc import AsyncGenerator
+
 from cortex.v2.audio.co_synthesis import UnifiedCoSynthesisMesh
+from cortex.v2.engine.anticipator import CausalAnticipator
+from cortex.v2.memory.hyperdimensional import HolographicMemoryMesh
+from cortex.v2.types import CoSynthesisFrame
 
 
 class Synapse:

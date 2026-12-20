@@ -4,10 +4,11 @@ Prevents downstream audio synthesis queues from overwhelming runtime memory.
 """
 
 import asyncio
-from typing import AsyncGenerator
-from cortex.types import TokenChunk
+from collections.abc import AsyncGenerator
+
 from cortex.events.bus import EventBus
 from cortex.events.topics import Topic
+from cortex.types import TokenChunk
 
 
 class StreamPipeline:

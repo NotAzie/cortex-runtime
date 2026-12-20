@@ -4,9 +4,8 @@ Features per-guild context isolation, conversation session partitioning,
 and token-bucket rate limiting to adhere to platform API boundaries.
 """
 
-import asyncio
 import time
-from typing import Optional, Dict
+
 from cortex.events.bus import EventBus
 from cortex.events.topics import Topic
 
@@ -15,8 +14,8 @@ class DiscordRateLimiter:
     def __init__(self, max_tokens: int = 5, refill_rate_per_sec: float = 1.0):
         self.max_tokens = max_tokens
         self.refill_rate = refill_rate_per_sec
-        self.tokens: Dict[str, float] = {}
-        self.last_refill: Dict[str, float] = {}
+        self.tokens: dict[str, float] = {}
+        self.last_refill: dict[str, float] = {}
 
     def allow(self, key: str) -> bool:
         now = time.time()

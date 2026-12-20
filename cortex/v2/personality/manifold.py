@@ -4,9 +4,7 @@ Maps internal conversational sentiment and external interaction context into a c
 3-dimensional emotional coordinate vector, dynamically modulating acoustic prosody and Live2D visemes.
 """
 
-import math
 from dataclasses import dataclass
-from typing import Dict, Optional
 
 
 @dataclass
@@ -15,7 +13,7 @@ class PADCoordinate:
     arousal: float    # [-1.0 (sleepy) to +1.0 (excited)]
     dominance: float  # [-1.0 (submissive) to +1.0 (dominant)]
 
-    def compute_prosody_modulations(self) -> Dict[str, float]:
+    def compute_prosody_modulations(self) -> dict[str, float]:
         """Derive acoustic pitch, rate, and vocal intensity scales."""
         pitch_scale = 1.0 + (self.arousal * 0.15) + (self.pleasure * 0.05)
         rate_scale = 1.0 + (self.arousal * 0.20)
@@ -29,7 +27,7 @@ class PADCoordinate:
 
 
 class EmotionalManifold:
-    def __init__(self, baseline: Optional[PADCoordinate] = None):
+    def __init__(self, baseline: PADCoordinate | None = None):
         self.current = baseline or PADCoordinate(pleasure=0.2, arousal=0.1, dominance=0.3)
 
     def transition(self, delta_p: float, delta_a: float, delta_d: float, decay: float = 0.05):

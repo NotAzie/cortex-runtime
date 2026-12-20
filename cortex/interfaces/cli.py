@@ -4,9 +4,7 @@ Supports subcommands: `start`, `serve`, `bench`, `tui`, and `prune`.
 """
 
 import argparse
-import asyncio
-import sys
-from cortex.config import CortexConfig
+
 from cortex.tui.dashboard import TerminalDashboard
 
 
@@ -22,12 +20,6 @@ def main():
     serve_parser = subparsers.add_parser("serve", help="Launch FastAPI HTTP & WebSocket gateway")
     serve_parser.add_argument("--host", default="0.0.0.0", help="Host bind address")
     serve_parser.add_argument("--port", type=int, default=8000, help="Port bind address")
-
-    # Command: bench
-    bench_parser = subparsers.add_parser("bench", help="Run latency & throughput benchmarks")
-
-    # Command: tui
-    tui_parser = subparsers.add_parser("tui", help="Launch diagnostic terminal dashboard")
 
     args = parser.parse_args()
 

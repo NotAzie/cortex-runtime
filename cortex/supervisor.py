@@ -3,17 +3,17 @@ Autonomous process supervisor and POSIX/Windows signal trap harness.
 Orchestrates graceful component teardown, memory buffer flushing, and persistent state synchronization.
 """
 
-import signal
-import sys
 import asyncio
-from typing import List, Callable, Coroutine, Any
+import signal
+from collections.abc import Callable
+from typing import Any
 
 
 class SystemSupervisor:
     def __init__(self):
-        self._shutdown_hooks: List[Callable[[], Any]] = []
+        self._shutdown_hooks: list[Callable[[], Any]] = []
         self._is_shutting_down = False
-        self._loop: Optional[asyncio.AbstractEventLoop] = None
+        self._loop: asyncio.AbstractEventLoop | None = None
 
     def register_shutdown_hook(self, hook: Callable[[], Any]):
         self._shutdown_hooks.append(hook)
@@ -27,7 +27,7 @@ class SystemSupervisor:
                 # Windows event loop fallback
                 signal.signal(sig, lambda s, f: asyncio.run_coroutine_threadsafe(self.shutdown(s), loop))
 
-    async def shutdown(self, sig: Optional[signal.Signals] = None):
+    async def shutdown(self, sig: signal.Signals | None = None):
         if self._is_shutting_down:
             return
         self._is_shutting_down = True
@@ -39,7 +39,7 @@ class SystemSupervisor:
                     await hook()
                 else:
                     hook()
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 - isolate teardown hook failures
                 print(f"[Supervisor] Error in teardown hook: {e}")
 
         print("[Supervisor] All subsystems cleanly halted.")

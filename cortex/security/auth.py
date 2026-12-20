@@ -3,12 +3,13 @@ Asymmetric JWT authentication and role-based authorization kernel.
 Optimized key verification caching to eliminate per-request cryptographic overhead.
 """
 
-import time
-import hmac
-import hashlib
-import json
 import base64
-from typing import Dict, Any, Optional
+import hashlib
+import hmac
+import json
+import time
+from typing import Any
+
 from cortex.exceptions import CortexError
 
 
@@ -19,7 +20,7 @@ class AuthenticationError(CortexError):
 class TokenAuthenticator:
     def __init__(self, secret_key: str = "cortex_default_internal_secret_change_in_prod"):
         self.secret_key = secret_key.encode("utf-8")
-        self._verification_cache: Dict[str, Tuple[Dict[str, Any], float]] = {}
+        self._verification_cache: dict[str, tuple[dict[str, Any], float]] = {}
 
     def generate_token(self, subject: str, role: str = "operator", ttl_sec: int = 3600) -> str:
         header = {"alg": "HS256", "typ": "JWT"}
@@ -36,7 +37,7 @@ class TokenAuthenticator:
         b64_s = base64.urlsafe_b64encode(signature).decode().rstrip("=")
         return f"{b64_h}.{b64_p}.{b64_s}"
 
-    def verify_token(self, token: str) -> Dict[str, Any]:
+    def verify_token(self, token: str) -> dict[str, Any]:
         now = time.time()
         # Fast path cache hit
         if token in self._verification_cache:

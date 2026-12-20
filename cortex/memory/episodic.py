@@ -4,12 +4,12 @@ Consolidates salient turns from volatile RAM into structured episodic representa
 using half-life decay modeling S(t) = S_0 * exp(-lambda * delta_t).
 """
 
-import time
 import math
-from typing import List, Dict, Any, Optional
-from cortex.types import Message, SalienceScore
+import time
+
 from cortex.memory.ring_buffer import RingBuffer
 from cortex.memory.salience import SalienceScorer
+from cortex.types import Message, SalienceScore
 
 
 class EpisodicFragment:
@@ -31,7 +31,7 @@ class HybridMemory:
         self.salience_scorer = SalienceScorer()
         self.salience_threshold = salience_threshold
         self.half_life_seconds = half_life_hours * 3600.0
-        self.episodic_fragments: List[EpisodicFragment] = []
+        self.episodic_fragments: list[EpisodicFragment] = []
 
     def record_turn(self, message: Message):
         self.working_window.append(message)
@@ -46,7 +46,7 @@ class HybridMemory:
             )
             self.episodic_fragments.append(fragment)
 
-    def retrieve_episodic_context(self, top_k: int = 3) -> List[str]:
+    def retrieve_episodic_context(self, top_k: int = 3) -> list[str]:
         if not self.episodic_fragments:
             return []
         scored = [

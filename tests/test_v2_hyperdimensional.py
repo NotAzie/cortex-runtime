@@ -2,7 +2,7 @@
 Formal verification tests for 10,240-bit Vector Symbolic Architecture (HSDM).
 """
 
-from cortex.v2.memory.hyperdimensional import HyperVector10k, HolographicMemoryMesh
+from cortex.v2.memory.hyperdimensional import HyperVector10k
 
 
 def test_vsa_orthogonality():

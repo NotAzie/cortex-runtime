@@ -2,9 +2,10 @@
 Unit tests for Cortex EventBus.
 """
 
+
 import pytest
-import asyncio
-from cortex.events.bus import EventBus, Priority
+
+from cortex.events.bus import EventBus
 from cortex.events.topics import Topic
 
 

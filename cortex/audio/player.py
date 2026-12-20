@@ -6,7 +6,7 @@ Guarantees immediate sub-5ms preemption and hardware buffer flushing upon interr
 import queue
 import threading
 import time
-from typing import Optional, Callable
+from collections.abc import Callable
 from dataclasses import dataclass
 
 
@@ -22,9 +22,9 @@ class AudioPlayer:
         self._queue: queue.Queue = queue.Queue(maxsize=128)
         self._interrupted = threading.Event()
         self._is_playing = threading.Event()
-        self._worker_thread: Optional[threading.Thread] = None
+        self._worker_thread: threading.Thread | None = None
         self._running = False
-        self.on_playback_state_change: Optional[Callable[[bool], None]] = None
+        self.on_playback_state_change: Callable[[bool], None] | None = None
 
     def start(self):
         self._running = True

@@ -5,7 +5,8 @@ on acronyms and abbreviations (e.g. Mr., Dr., e.g., i.e.).
 """
 
 import re
-from typing import List, Callable, Optional
+from collections.abc import Callable
+
 from cortex.types import SentenceChunk
 
 
@@ -16,16 +17,16 @@ class StreamingSink:
         re.UNICODE
     )
 
-    def __init__(self, on_sentence_ready: Optional[Callable[[SentenceChunk], None]] = None):
+    def __init__(self, on_sentence_ready: Callable[[SentenceChunk], None] | None = None):
         self.on_sentence_ready = on_sentence_ready
-        self._buffer: List[str] = []
+        self._buffer: list[str] = []
         self._sentence_index: int = 0
 
-    def push_token(self, token: str) -> List[SentenceChunk]:
+    def push_token(self, token: str) -> list[SentenceChunk]:
         self._buffer.append(token)
         current_str = "".join(self._buffer)
         
-        emitted: List[SentenceChunk] = []
+        emitted: list[SentenceChunk] = []
         match = self._BOUNDARY_REGEX.search(current_str)
         while match:
             end_pos = match.end()
@@ -45,7 +46,7 @@ class StreamingSink:
         self._buffer = [current_str] if current_str else []
         return emitted
 
-    def flush(self) -> Optional[SentenceChunk]:
+    def flush(self) -> SentenceChunk | None:
         remainder = "".join(self._buffer).strip()
         self._buffer.clear()
         if remainder:

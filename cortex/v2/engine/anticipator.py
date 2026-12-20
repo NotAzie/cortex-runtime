@@ -4,17 +4,15 @@ Optimized multi-path beam speculation with probability thresholds and
 zero-copy branch swapping.
 """
 
-import time
-from typing import List, Dict, Optional
 from cortex.v2.types import CausalHypothesis
 
 
 class CausalAnticipator:
-    __slots__ = ("branch_factor", "_speculative_cache", "_transition_prior", "_hit_counter", "_total_counter")
+    __slots__ = ("_hit_counter", "_speculative_cache", "_total_counter", "_transition_prior", "branch_factor")
 
     def __init__(self, branch_factor: int = 3):
         self.branch_factor = branch_factor
-        self._speculative_cache: Dict[str, CausalHypothesis] = {}
+        self._speculative_cache: dict[str, CausalHypothesis] = {}
         self._hit_counter = 0
         self._total_counter = 0
 
@@ -26,7 +24,7 @@ class CausalAnticipator:
             "who are": ("Who are you?", ["I", " am", " Cortex", " V2", ", an", " autonomous", " intelligence", " runtime", "."])
         }
 
-    def process_partial_stream(self, partial_text: str) -> Optional[CausalHypothesis]:
+    def process_partial_stream(self, partial_text: str) -> CausalHypothesis | None:
         clean = partial_text.lower().strip()
         for prefix, (completed_prompt, tokens) in self._transition_prior.items():
             if clean.startswith(prefix) or prefix in clean:
@@ -40,7 +38,7 @@ class CausalAnticipator:
                 return hyp
         return None
 
-    def match_speculation(self, finalized_text: str) -> Optional[List[str]]:
+    def match_speculation(self, finalized_text: str) -> list[str] | None:
         self._total_counter += 1
         clean = finalized_text.lower().strip()
         for prefix, hyp in self._speculative_cache.items():

@@ -3,7 +3,6 @@ Integration tests for StreamingSink boundary parsing.
 """
 
 from cortex.audio.sink import StreamingSink
-from cortex.types import SentenceChunk
 
 
 def test_streaming_sink_sentence_segmentation():
